@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import "./show.css";
 import { useNavigate, useParams } from "react-router";
-import axios from "axios";
+import api from "../../API/axios";
 import { BiSolidInfoSquare } from "react-icons/bi";
 import RaisedisputeForm from "../Dispute/RaiseDisputePage";
 import Breadcrum from "../../Layouts/Breadcurm";
@@ -21,14 +21,14 @@ const TransactionDetails = () => {
       try {
         //Fetch transaction details
         const txId = selectedTransactionId || transactionId;
-        const txnRes = await axios.get(
-          `http://localhost:8080/savingsaccounts/${savingsAccountId}/transactions/${txId}`
+        const txnRes = await api.get(
+          `/savingsaccounts/${savingsAccountId}/transactions/${txId}`
         );
         setTxnDetails(txnRes.data);
 
         //Fetch similar transactions
-        const similarRes = await axios.get(
-          `http://localhost:8080/transactions/${transactionId}/similar`
+        const similarRes = await api.get(
+          `/transactions/${transactionId}/similar`
         );
         setSimilarTxns(similarRes.data);
       } catch (err) {
@@ -60,15 +60,15 @@ const TransactionDetails = () => {
     <div>
       <Breadcrum
         breadCrumItems={[
-                { name: "Disputes", path: "/disputes" },
-                { name: "Clients", path: "/clients" },
-                { name: "Client Details", path: `/clients/${clientId}` },
-                {
-                  name: "Transaction History",
-                  path: `/clients/${clientId}/savingsaccounts/${savingsAccountId}/transactions`,
-                },
-                { name: "Transaction Details", path: "" },
-              ]
+          { name: "Disputes", path: "/disputes" },
+          { name: "Clients", path: "/clients" },
+          { name: "Client Details", path: `/clients/${clientId}` },
+          {
+            name: "Transaction History",
+            path: `/clients/${clientId}/savingsaccounts/${savingsAccountId}/transactions`,
+          },
+          { name: "Transaction Details", path: "" },
+        ]
         }
       />
       <div className="transaction-detail-page">
@@ -154,7 +154,7 @@ const TransactionDetails = () => {
           {showDisputeForm ? (
             <div className="txnlist-wrapper col-6">
               <RaisedisputeForm onCancelClick={setShowDisputeForm} />{" "}
-              
+
               {/* DISPUTE FORM HERE */}
             </div>
           ) : (

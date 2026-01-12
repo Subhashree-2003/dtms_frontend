@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import "./index.css";
 import { useNavigate } from "react-router";
 import { useParams } from "react-router-dom";
-import axios from "axios";
+import api from "../../API/axios";
 import { Button } from "react-bootstrap";
 import Breadcrum from "../../Layouts/Breadcurm";
 
@@ -17,8 +17,8 @@ const TransactionListPage = () => {
     setLoading(true);
     const fetchData = async () => {
       try {
-        const clientRes = await axios.get(
-          `http://localhost:8080/savingsaccounts/${id}/transactions`
+        const clientRes = await api.get(
+          `/savingsaccounts/${id}/transactions`
         );
         setTransactions(clientRes.data);
       } catch (error) {

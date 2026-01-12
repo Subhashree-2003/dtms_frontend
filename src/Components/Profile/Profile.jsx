@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../../API/axios";
 import { toast } from "react-toastify";
 import "./Profile.css";
 
@@ -19,10 +19,10 @@ const Profile = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const userRes = await axios.get("http://localhost:8080/users/me");
+        const userRes = await api.get("/users/me");
         setUser(userRes.data);
 
-        const statsRes = await axios.get("http://localhost:8080/my-stats");
+        const statsRes = await api.get("/my-stats");
         setDisputeStats(statsRes.data);
       } catch (err) {
         console.error("Failed to load user:", err);
@@ -47,8 +47,8 @@ const Profile = () => {
     formData.append("file", selectedFile);
 
     try {
-      const res = await axios.post(
-        `http://localhost:8080/users/${user.id}/upload-photo`,
+      const res = await api.post(
+        `/users/${user.id}/upload-photo`,
         formData,
         {
           headers: {
@@ -73,7 +73,7 @@ const Profile = () => {
   const handleRemovePhoto = async () => {
     if (!user) return;
     try {
-      await axios.delete(`http://localhost:8080/users/${user.id}/delete-photo`);
+      await api.delete(`/users/${user.id}/delete-photo`);
       setPreview(null);
       setSelectedFile(null);
       setUser((prev) => ({ ...prev, profilePhoto: null }));
@@ -103,9 +103,8 @@ const Profile = () => {
                       preview
                         ? preview
                         : user.profilePhoto
-                        ? `http://localhost:8080${user.profilePhoto}`
-                        : // : "https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-profiles/avatar-1.webp"
-                          "/profile.jpg"
+                          ? `http://localhost:8080${user.profilePhoto}`
+                          : "/profile.jpg"
                     }
                     alt="Profile"
                     className="img-fluid img-thumbnail mt-4 mb-3 profile-avatar"

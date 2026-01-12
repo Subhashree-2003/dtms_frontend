@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
 import { Button, Modal, Form, Spinner } from "react-bootstrap";
 import { toast } from "react-toastify";
 import "./Admin.css";
+import api from "../../API/axios";
 
 const Admin = () => {
   const [users, setUsers] = useState([]);
@@ -25,7 +25,8 @@ const Admin = () => {
 
   const fetchUsers = async () => {
     try {
-      const res = await axios.get("http://localhost:8080/users");
+      // const res = await axios.get("http://localhost:8080/users");
+      const res = await api.get("/users");
       setUsers(res.data);
     } catch (err) {
       console.error("Error fetching users:", err);
@@ -34,7 +35,8 @@ const Admin = () => {
 
   const fetchRoles = async () => {
     try {
-      const res = await axios.get("http://localhost:8080/roles");
+      // const res = await axios.get("http://localhost:8080/roles");
+      const res = await api.get("/roles");
       const filtered = res.data.filter((r) => r.name !== "MASTER_ADMIN");
       setRoles(filtered);
     } catch (err) {
@@ -44,7 +46,8 @@ const Admin = () => {
 
   const deleteUser = async (userId) => {
     try {
-      await axios.delete(`http://localhost:8080/users/${userId}`);
+      // await axios.delete(`http://localhost:8080/users/${userId}`);
+      await api.delete(`/users/${userId}`);
       fetchUsers();
       toast.success("User deleted successfully");
     } catch (err) {
@@ -109,10 +112,12 @@ const Admin = () => {
     setLoading(true);
     try {
       if (formData.id) {
-        await axios.put(`http://localhost:8080/users/${formData.id}`, payload);
+        // await axios.put(`http://localhost:8080/users/${formData.id}`, payload);
+        await api.put(`/users/${formData.id}`, payload);
         toast.success("User updated successfully");
       } else {
-        await axios.post(`http://localhost:8080/register`, payload);
+        // await axios.post(`http://localhost:8080/register`, payload);
+        await api.post(`/register`, payload);
         toast.success("User created successfully");
         toast.success("Password sent to user's email");
       }
@@ -162,9 +167,8 @@ const Admin = () => {
                     <td>{u.roles[0]?.name.replace("_", " ")}</td>
                     <td className="text-center align-middle">
                       <span
-                        className={`status-badge ${
-                          u.enabled ? "active" : "inactive"
-                        }`}
+                        className={`status-badge ${u.enabled ? "active" : "inactive"
+                          }`}
                       >
                         {u.enabled ? "Active" : "Inactive"}
                       </span>

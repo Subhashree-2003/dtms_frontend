@@ -1,7 +1,7 @@
 import "./RaiseDisputePage.css";
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router";
-import axios from "axios";
+import api from "../../API/axios";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import Button from "react-bootstrap/Button";
@@ -17,7 +17,7 @@ const RaisedisputeForm = ({ onCancelClick }) => {
     setLoading(true);
     const fetchData = async () => {
       try {
-        const res = await axios.get("http://localhost:8080/disputes/reasons");
+        const res = await api.get("/disputes/reasons");
         setReasons(res.data);
       } catch (err) {
         console.error("Error fetching data:", err);
@@ -73,8 +73,8 @@ const RaisedisputeForm = ({ onCancelClick }) => {
     };
 
     try {
-      const response = await axios.post(
-        `http://localhost:8080/disputes`,
+      const response = await api.post(
+        `/disputes`,
         payload
       );
       console.log("Payload Sent:", JSON.stringify(payload));
@@ -89,8 +89,8 @@ const RaisedisputeForm = ({ onCancelClick }) => {
       if (error.response && error.response.data) {
         toast.error(
           error.response.data.message ||
-            error.response.data.error ||
-            "Something went wrong"
+          error.response.data.error ||
+          "Something went wrong"
         );
       } else {
         toast.error("Failed to submit dispute. Please try again.");

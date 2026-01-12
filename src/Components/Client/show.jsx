@@ -3,7 +3,7 @@ import "./show.css";
 import { useNavigate } from "react-router";
 import { useParams } from "react-router-dom";
 import { useEffect } from "react";
-import axios from "axios";
+import api from "../../API/axios";
 import DebitCardForm from "../DebitCard/DebitCardPage";
 import Button from "react-bootstrap/Button";
 import Tab from "react-bootstrap/Tab";
@@ -23,8 +23,8 @@ const ShowClient = () => {
     setLoading(true);
     const fetchData = async () => {
       try {
-        const clientRes = await axios.get(
-          `http://localhost:8080/clients/${id}`
+        const clientRes = await api.get(
+          `/clients/${id}`
         );
         setClient(clientRes.data);
         setSavingAccount(clientRes.data.savingsAccount);
@@ -81,10 +81,10 @@ const ShowClient = () => {
                       label: "Account Creation Date",
                       value: savingsAccount.accountCreationDate
                         ? savingsAccount.accountCreationDate
-                            .substring(0, 10)
-                            .split("-")
-                            .reverse()
-                            .join("-")
+                          .substring(0, 10)
+                          .split("-")
+                          .reverse()
+                          .join("-")
                         : "N/A",
                     },
                     {

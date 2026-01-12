@@ -1,7 +1,7 @@
 import "./Show.css";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../../API/axios";
 import Button from "react-bootstrap/Button";
 import Modal from "react-bootstrap/Modal";
 import { Formik, Form, Field, ErrorMessage } from "formik";
@@ -34,9 +34,7 @@ const DisputeConfirmation = () => {
     setShowConfirmation(searchParams.get("showConfirmation") === "true");
     const fetchDisputeDetails = async () => {
       try {
-        const res = await axios.get(
-          `http://localhost:8080/disputes/${disputeId}`
-        );
+        const res = await api.get(`/disputes/${disputeId}`);
         setDispute(res.data);
       } catch (err) {
         console.error("Error fetching dispute details:", err);
@@ -51,7 +49,7 @@ const DisputeConfirmation = () => {
   useEffect(() => {
     const fetchUser = async () => {
       try {
-        const userData = await axios.get("http://localhost:8080/users/me");
+        const userData = await api.get("/users/me");
         setUser(userData.data);
       } catch (err) {
         console.error("Error fetching user:", err);
@@ -78,10 +76,7 @@ const DisputeConfirmation = () => {
     };
 
     try {
-      const response = await axios.put(
-        `http://localhost:8080/disputes/${disputeId}`,
-        payload
-      );
+      const response = await api.put(`/disputes/${disputeId}`, payload);
 
       if (isInitialStage) {
         toast.info("Dispute sent for vendor verification");
@@ -105,9 +100,9 @@ const DisputeConfirmation = () => {
 
   const handleDelete = async () => {
     try {
-      await axios.delete(`http://localhost:8080/disputes/${disputeId}`);
+      await api.delete(`/disputes/${disputeId}`);
       toast.success(`Dispute DSP202500${disputeId} deleted successfully`);
-      navigate("/disputes"); 
+      navigate("/disputes");
     } catch (error) {
       console.error("Error deleting dispute:", error);
       toast.error("Failed to delete dispute ❌");
@@ -346,50 +341,50 @@ const DisputeConfirmation = () => {
               initialValues={
                 isInitialReview
                   ? {
-                      status: "IN_PROGRESS",
-                      subStatus: "UNDER_REVIEW",
-                      comments: "",
-                    }
+                    status: "IN_PROGRESS",
+                    subStatus: "UNDER_REVIEW",
+                    comments: "",
+                  }
                   : {
-                      status: "RESOLVED",
-                      subStatus: "",
-                      refund: "",
-                      comments: "",
-                      vendorVerified: false,
-                    }
+                    status: "RESOLVED",
+                    subStatus: "",
+                    refund: "",
+                    comments: "",
+                    vendorVerified: false,
+                  }
               }
               validationSchema={
                 isInitialReview
                   ? Yup.object({
-                      status: Yup.string().required("Status is required"),
-                      subStatus: Yup.string().required(
-                        "Sub-Status is required"
-                      ),
-                      comments: Yup.string().required("Comment is required"),
-                    })
+                    status: Yup.string().required("Status is required"),
+                    subStatus: Yup.string().required(
+                      "Sub-Status is required"
+                    ),
+                    comments: Yup.string().required("Comment is required"),
+                  })
                   : Yup.object({
-                      status: Yup.string().required("Status is required"),
-                      subStatus: Yup.string().required(
-                        "Sub-Status is required"
-                      ),
-                      refund: Yup.number()
-                        .typeError("Refund must be a number")
-                        .when("subStatus", {
-                          is: "PARTIALLY_ACCEPTED",
-                          then: (schema) =>
-                            schema
-                              .required("Refund is required")
-                              .max(
-                                transactionAmount,
-                                `Refund cannot exceed ${transactionAmount}`
-                              ),
-                        }),
-                      vendorVerified: Yup.boolean().oneOf(
-                        [true],
-                        "Vendor verification is required"
-                      ),
-                      comments: Yup.string().required("Comment is required"),
-                    })
+                    status: Yup.string().required("Status is required"),
+                    subStatus: Yup.string().required(
+                      "Sub-Status is required"
+                    ),
+                    refund: Yup.number()
+                      .typeError("Refund must be a number")
+                      .when("subStatus", {
+                        is: "PARTIALLY_ACCEPTED",
+                        then: (schema) =>
+                          schema
+                            .required("Refund is required")
+                            .max(
+                              transactionAmount,
+                              `Refund cannot exceed ${transactionAmount}`
+                            ),
+                      }),
+                    vendorVerified: Yup.boolean().oneOf(
+                      [true],
+                      "Vendor verification is required"
+                    ),
+                    comments: Yup.string().required("Comment is required"),
+                  })
               }
               onSubmit={(values) => handleSubmit(values, isInitialReview)}
             >

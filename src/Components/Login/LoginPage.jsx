@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./LoginPage.css";
 import { useNavigate } from "react-router";
-import axios from "axios";
+import api from "../../API/axios";
 import { toast } from "react-toastify";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -48,7 +48,7 @@ const LoginForm = () => {
 
     setLoginLoading(true);
     try {
-      const response = await axios.post("http://localhost:8080/login", {
+      const response = await api.post("/login", {
         username: userId,
         password: password,
       });
@@ -93,10 +93,10 @@ const LoginForm = () => {
     }
     setResetLoading(true);
     try {
-      await axios.post("http://localhost:8080/reset-link", { email });
+      await api.post("/reset-link", { email });
       toast.success("Password reset link sent to your email");
       setEmail("");
-      
+
     } catch (error) {
       if (
         error.response &&

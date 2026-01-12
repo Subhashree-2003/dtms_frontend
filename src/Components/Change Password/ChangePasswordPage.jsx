@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
-import axios from "axios";
 import { toast } from "react-toastify";
+import api from "../../API/axios";
 import "./ChangePasswordPage.css";
 import "bootstrap/dist/css/bootstrap.min.css";
 
@@ -49,8 +49,8 @@ const ForgetPasswordPage = () => {
 
     try {
       setLoading(true);
-      const response = await axios.post(
-        "http://localhost:8080/forget-password",
+      const response = await api.post(
+        "/forget-password",
         {
           token,
           newPassword,
@@ -100,9 +100,8 @@ const ForgetPasswordPage = () => {
                   className="form-control password-input"
                 />
                 <i
-                  className={`bi ${
-                    showNewPassword ? "bi-eye" : "bi-eye-slash"
-                  } password-eye`}
+                  className={`bi ${showNewPassword ? "bi-eye" : "bi-eye-slash"
+                    } password-eye`}
                   onClick={() => setShowNewPassword(!showNewPassword)}
                 ></i>
               </div>
@@ -121,9 +120,8 @@ const ForgetPasswordPage = () => {
                   className="form-control password-input"
                 />
                 <i
-                  className={`bi ${
-                    showConfirmPassword ? "bi-eye" : "bi-eye-slash"
-                  } password-eye`}
+                  className={`bi ${showConfirmPassword ? "bi-eye" : "bi-eye-slash"
+                    } password-eye`}
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                 ></i>
               </div>

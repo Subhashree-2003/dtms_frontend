@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import api from "../../API/axios";
 import { toast } from "react-toastify";
 import "./ResetPasswordPage.css";
 import { useNavigate } from "react-router-dom";
@@ -49,7 +49,7 @@ const ResetPasswordPage = () => {
 
     try {
       setLoading(true);
-      const response = await axios.post("http://localhost:8080/reset-password", {
+      const response = await api.post("/reset-password", {
         token,
         tempPassword,
         newPassword,

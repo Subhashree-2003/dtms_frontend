@@ -2,8 +2,8 @@ import { useState, useEffect } from "react";
 import "./index.css";
 import { useNavigate } from "react-router-dom";
 import { FaSearch } from "react-icons/fa";
-import axios from "axios";
 import ReactPaginate from "react-paginate";
+import api from "../../API/axios";
 
 const Dispute = () => {
   const navigate = useNavigate();
@@ -38,8 +38,8 @@ const Dispute = () => {
       try {
         setLoading(true);
         if (debouncedQuery.trim() !== "") {
-          const res = await axios.get(
-            `http://localhost:8080/disputes/search?accountNumber=${debouncedQuery}`
+          const res = await api.get(
+            `/disputes/search?accountNumber=${debouncedQuery}`
           );
 
           let dataArray = [];
@@ -65,8 +65,8 @@ const Dispute = () => {
             );
           }
         } else {
-          const res = await axios.get(
-            `http://localhost:8080/disputes?page=${currentPage}&size=${rowsPerPage}&filter=${selectedTab}`
+          const res = await api.get(
+            `/disputes?page=${currentPage}&size=${rowsPerPage}&filter=${selectedTab}`
           );
           if (res.data.content && res.data.content.length > 0) {
             setDisputes(res.data.content);
@@ -180,8 +180,8 @@ const Dispute = () => {
                   {tab === "pending-review"
                     ? "Pending Review"
                     : tab === "under-review"
-                    ? "Pending Verification"
-                    : "All"}
+                      ? "Pending Verification"
+                      : "All"}
                 </button>
               ))}
             </div>

@@ -1,5 +1,5 @@
 import "./AboutPage.css";
-import Photo from "/src/assets/images/b394a280c91d-audit-dqs-shutterstock-2009960414.jpg";
+import Photo from "../../assets/images/b394a280c91d-audit-dqs-shutterstock-2009960414.jpg";
 import { useNavigate } from "react-router";
 import {
   FaFileAlt,

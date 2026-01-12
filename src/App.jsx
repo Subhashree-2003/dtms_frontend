@@ -1,10 +1,8 @@
 import "./App.css";
-import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { BrowserRouter, Route, Routes } from "react-router";
 import "bootstrap/dist/css/bootstrap.min.css";
-
 import LandingPage from "./Pages/Landing";
 import AboutPage from "./Pages/About";
 import LoginPage from "./Pages/Login";
@@ -21,16 +19,17 @@ import AdminDashboard from "./pages/AdminDashboard";
 import PasswordResetPage from "./Pages/PasswordReset";
 import PasswordChangePage from "./Pages/PasswordChange";
 import Error404Page from "./Pages/Error404Page";
+import api from "./API/axios";
 
 // Set up Axios interceptor to include JWT token in headers
-axios.interceptors.request.use(function (config) {
+api.interceptors.request.use(function (config) {
   const token = localStorage.getItem("accessToken");
   config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
 
 // Add response interceptor
-axios.interceptors.response.use(
+api.interceptors.response.use(
   (response) => response,
   (error) => {
     // If there's no response, backend is unreachable or network issue

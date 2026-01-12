@@ -1,7 +1,7 @@
 import "./index.css";
 import { useEffect, useState } from "react";
 import Highcharts from "highcharts";
-import axios from "axios";
+import api from "../../API/axios";
 import { useNavigate } from "react-router-dom";
 import Button from "react-bootstrap/Button";
 
@@ -13,8 +13,8 @@ const View = () => {
 
   useEffect(() => {
     let isMounted = true;
-    axios
-      .get("http://localhost:8080/disputes/dashboard")
+    api
+      .get("/disputes/dashboard")
       .then((res) => {
         if (!isMounted) return;
         const data = res.data;
@@ -137,8 +137,8 @@ const View = () => {
       .catch((err) => console.error("Error fetching chart data:", err));
 
     // ---- Recent Disputes Table ----
-    axios
-      .get("http://localhost:8080/disputes/recent")
+    api
+      .get("/disputes/recent")
       .then((res) => setRecentDisputes(res.data))
       .catch((err) => console.error("Error fetching recent disputes:", err));
 

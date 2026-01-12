@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import axios from "axios";
+import api from "../../API/axios";
 import { useNavigate } from "react-router-dom";
 import { FaSearch } from "react-icons/fa";
 import ReactPaginate from "react-paginate";
@@ -32,13 +32,13 @@ const Clients = () => {
     async (page = 0, query = "") => {
       setLoading(true);
       try {
-        let url = `http://localhost:8080/clients?page=${page}&size=${rowsPerPage}`;
+        let url = `/clients?page=${page}&size=${rowsPerPage}`;
         if (query) {
-          url = `http://localhost:8080/clients/search?keyword=${encodeURIComponent(
+          url = `/clients/search?keyword=${encodeURIComponent(
             query
           )}`;
         }
-        const res = await axios.get(url);
+        const res = await api.get(url);
         if (query) {
           setClients(res.data);
           setTotalClients(res.data.length);
